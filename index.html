@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Maroc – Learn Web & Informatique</title>
+<style>
+:root{--bg:#f7f6f1;--card:#fff;--ink:#1b2130;--mut:#667085;--acc:#c1272d;--grn:#006233;--line:#e4e1d6;--code:#10151f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e121a;--card:#171d28;--ink:#eef1f6;--mut:#9aa4b5;--acc:#ef5a5f;--grn:#3ec486;--line:#273040;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e121a;--card:#171d28;--ink:#eef1f6;--mut:#9aa4b5;--acc:#ef5a5f;--grn:#3ec486;--line:#273040;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Arial,sans-serif;line-height:1.6}
+/* intro */
+#intro{position:fixed;inset:0;z-index:99;background:#05070b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.1s,visibility 1.1s,transform 1.1s,filter 1.1s}
+#intro.out{opacity:0;visibility:hidden;transform:scale(1.5);filter:blur(10px)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#intro .layer{position:relative;z-index:2;max-width:640px;direction:ltr}
+#term{font-family:ui-monospace,Menlo,Consolas,monospace;color:#3ec486;font-size:clamp(.95rem,3.6vw,1.2rem);min-height:3.2em;text-align:left;background:rgba(0,0,0,.55);border:1px solid #1f3a2c;border-radius:10px;padding:14px;margin-bottom:28px}
+#term::after{content:"▌";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+#big{font-size:clamp(2rem,9vw,4.2rem);font-weight:800;letter-spacing:.02em;opacity:0;transform:scale(.92);filter:blur(12px);transition:all 1.6s cubic-bezier(.2,.7,.2,1)}
+#big b{background:linear-gradient(90deg,#c1272d,#ffd24a,#006233);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sub{opacity:0;margin-top:10px;color:#b7c0cf;transition:opacity 1.4s .6s}
+#enter{opacity:0;position:relative;overflow:hidden;margin-top:30px;background:linear-gradient(135deg,#c1272d,#8f1a20);color:#fff;border:1px solid #ffd24a;padding:15px 40px;border-radius:99px;font-size:1.05rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:opacity 1s 1s,transform .25s,box-shadow .25s;animation:pulse 2.2s infinite 2.6s}
+#enter::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3s infinite 2.8s}
+#intro.show #enter:hover{transform:scale(1.08);box-shadow:0 0 40px #c1272d,0 0 90px rgba(255,210,74,.45)}
+#intro.show #enter:active{transform:scale(.95)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(193,39,45,.75)}70%{box-shadow:0 0 0 24px rgba(193,39,45,0)}100%{box-shadow:0 0 0 0 rgba(193,39,45,0)}}
+@keyframes shine{to{left:150%}}
+#by{opacity:0;margin-top:14px;font-family:ui-monospace,Menlo,monospace;color:#ffd24a;letter-spacing:.14em;font-size:.95rem;transition:opacity 1.4s 1.2s}
+#intro.show #by{opacity:1}
+#skip{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:14px;background:none;border:1px solid #445;color:#bbc;padding:6px 12px;border-radius:99px;cursor:pointer}
+#intro.show #big,#intro.show #sub,#intro.show #enter{opacity:1;transform:none;filter:none}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav div{max-width:960px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:5px 10px;border-radius:8px}nav a:hover{background:var(--line)}
+nav .sp{flex:1}
+.pill{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+.pill.on{background:var(--grn);color:#fff;border-color:var(--grn)}
+main{max-width:960px;margin:auto;padding:0 14px 60px}
+section{padding:46px 0 6px}
+h2{font-size:1.6rem;margin:0 0 6px}.lead{color:var(--mut);margin:0 0 20px}
+.hero{padding:60px 0 20px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:0 0 10px;line-height:1.15}
+.hero h1 span{color:var(--acc)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),#8f1a20);color:#fff;border:0;border-radius:99px;padding:12px 28px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(193,39,45,.35)}
+.btn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 30px rgba(193,39,45,.55)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:6px 0;font-size:1.05rem}.card p{margin:0;color:var(--mut);font-size:.92rem}
+.ic{font-size:1.7rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+pre{direction:ltr;text-align:left;background:var(--code);color:#d6e2ff;border-radius:12px;padding:14px;overflow-x:auto;font-size:.88rem;margin:10px 0}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}
+@media(max-width:700px){.pg{grid-template-columns:1fr}}
+textarea{width:100%;min-height:260px;background:var(--code);color:#d6e2ff;border:1px solid var(--line);border-radius:12px;padding:12px;font:.88rem ui-monospace,Menlo,Consolas,monospace;resize:vertical;direction:ltr}
+iframe{width:100%;min-height:260px;height:100%;background:#fff;border:1px solid var(--line);border-radius:12px}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.opt.ok{background:var(--grn);color:#fff}.opt.no{background:var(--acc);color:#fff}
+.tl{border-inline-start:3px solid var(--grn);padding-inline-start:18px;display:grid;gap:12px}.tl .card{position:relative}.tl .card::before{content:"";position:absolute;inset-inline-start:-28px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--acc)}.tl b{color:var(--acc);font-size:.85rem}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,25%),rgba(193,39,45,.13),transparent 65%)}
+main,footer{position:relative;z-index:1}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,#c1272d,#ffd24a,#006233)}
+h2::after{content:"";display:block;width:64px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc),#ffd24a,var(--grn))}
+.hero{position:relative}
+.hero::before{content:"</>  { }  01  =>";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 clamp(3rem,15vw,8rem)/1 ui-monospace,Menlo,monospace;color:var(--ink);opacity:.045;white-space:nowrap;overflow:hidden;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+.hero>*{position:relative}
+.hero h1 span{background:linear-gradient(90deg,#c1272d,#ffd24a,#006233,#c1272d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes drift{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+@keyframes flow{to{background-position:300% 0}}
+.rv{opacity:0;transform:translateY(44px) scale(.97);filter:blur(6px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s,translate .25s,box-shadow .25s,border-color .25s}
+.rv.in{opacity:1;transform:none;filter:none}
+.grid .card:hover,.tl .card:hover{translate:0 -6px;border-color:var(--acc);box-shadow:0 14px 40px rgba(193,39,45,.25)}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.qs span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem}.qs b{color:var(--acc)}
+.opt{transition:transform .15s,border-color .15s}.opt:hover{border-color:var(--acc);transform:translateX(4px)}
+.sp{position:fixed;pointer-events:none;z-index:60;font-size:1.3rem;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+#qbox.good{animation:good .7s}#qbox.bad{animation:shake .45s}
+@keyframes good{50%{box-shadow:0 0 44px var(--grn)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bar2{height:10px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden;direction:ltr}.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grn),#ffd24a);transition:width .5s}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;cursor:pointer}.chk input{margin-top:6px;accent-color:var(--grn)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+footer{text-align:center;color:var(--mut);padding:30px 14px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){#intro *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+ <canvas id="rain"></canvas>
+ <button id="skip">Skip ›</button>
+ <div class="layer">
+  <div id="term"></div>
+  <div id="big"><b>CODE MAROC</b></div>
+  <div id="sub">From zero to developer · من الصفر إلى مطوّر</div>
+  <div id="by">by @othman__daif</div>
+  <button id="enter">▶ ENTER · ادخل</button>
+ </div>
+</div>
+
+<div id="prog"></div>
+<nav><div>
+ <a href="#path" data-k="n1"></a><a href="#plan" data-k="n5"></a><a href="#ista" data-k="n7"></a><a href="#cyber" data-k="n6"></a><a href="#learn" data-k="n2"></a><a href="#lab" data-k="n3"></a><a href="#quiz" data-k="n4"></a>
+ <span class="sp"></span>
+ <button class="pill on" data-l="en">EN</button><button class="pill" data-l="ar">عربية</button>
+</div></nav>
+
+<main>
+ <div class="hero">
+  <h1 data-k="h1"></h1>
+  <p class="lead" data-k="h1p"></p>
+  <a class="btn" href="#learn" data-k="cta"></a>
+ </div>
+
+ <section id="path">
+  <h2 data-k="n1"></h2><p class="lead" data-k="pathp"></p>
+  <div class="grid" id="mods"></div>
+ </section>
+
+ <section id="plan">
+  <h2 data-k="n5"></h2><p class="lead" data-k="planp"></p>
+  <div class="tl" id="pl"></div>
+ </section>
+
+ <section id="learn">
+  <h2 data-k="n2"></h2><p class="lead" data-k="learnp"></p>
+  <div class="tabs" id="tabs"></div>
+  <div class="card" id="lesson"></div>
+ </section>
+
+ <section id="ista">
+  <h2 data-k="n7"></h2><p class="lead" data-k="istp"></p>
+  <div class="grid" id="is"></div>
+  <div class="card" id="isn" style="margin-top:14px"></div>
+ </section>
+
+ <section id="cyber">
+  <h2 data-k="n6"></h2><p class="lead" data-k="cyp"></p>
+  <div class="tl" id="cy"></div>
+  <h3 style="margin:30px 0 4px" data-k="cuh"></h3><p class="lead" data-k="cup"></p>
+  <div class="bar2"><i id="cb"></i></div><div class="pct" id="cpc" style="margin:4px 0 12px"></div>
+  <div class="tabs" id="cut"></div><div class="card" id="cul"></div>
+  <div class="grid" id="cyt" style="margin-top:16px"></div>
+  <div class="card" id="cyw" style="margin-top:14px;border-color:var(--acc)"></div>
+  <p style="margin-top:16px"><a class="btn" href="https://tryhackme.com" target="_blank" rel="noopener" data-k="cyb"></a></p>
+ </section>
+
+ <section id="lab">
+  <h2 data-k="n3"></h2><p class="lead" data-k="labp"></p>
+  <div class="pg"><textarea id="ed" spellcheck="false"></textarea><iframe id="out" sandbox="allow-scripts" title="preview"></iframe></div>
+ </section>
+
+ <section id="quiz">
+  <h2 data-k="n4"></h2><p class="lead" id="score"></p>
+  <div class="card" id="qbox"></div>
+ </section>
+</main>
+<footer data-k="foot"></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* ---------- content ---------- */
+const T={
+en:{n6:"Cyber security",cyp:"Learn ethical hacking step by step with TryHackMe, a hands-on platform where labs run right in your browser.",cyb:"Open TryHackMe ↗",cyw:"<h3>⚖️ Golden rule</h3><p>Only practise on machines you are allowed to test, like TryHackMe labs. Attacking real websites or networks without permission is a crime. Path names on the platform can change slightly, so follow the beginner path it recommends.</p>",cy:[["Step 1","Create your account","Sign up at tryhackme.com (free rooms are available). Use the browser-based AttackBox, a ready virtual machine, so you don’t need to install anything at first."],["Step 2","Pre Security path","Start with networking, how the web works, and Linux and Windows basics. Don’t skip it: everything else builds on it."],["Step 3","Cyber Security 101 path","Learn the core ideas: cryptography, network tools, web attacks and how defenders think. Aim for one room a day."],["Step 4","Pick a direction","Offensive: the Jr Penetration Tester path. Defensive: the SOC Level 1 path. Try both for a week, then choose."],["Step 5","Practise and take notes","Redo hard rooms without hints, keep a notes file, and build a daily streak. Even 30 minutes counts."],["Step 6","CTFs and certificates","Join beginner CTF contests, then consider a certificate such as CompTIA Security+ or eJPT when you feel ready."]],cyt:[["🌐","Networking","IP, DNS, HTTP and ports: you can’t attack or defend what you don’t understand."],["🐧","Linux","Most security tools run on Linux. Practise the commands from the Linux tab."],["🔍","Nmap","Scans a machine to find open ports and running services."],["🕷️","Burp Suite","Lets you inspect and test web requests."],["🦈","Wireshark","Shows network traffic packet by packet."],["🔑","Cryptography","Hashes, encryption and password security."]],n5:"Study plan",planp:"A realistic 12-week plan for your first semester.",plan:[["Weeks 1–2","Foundations","Learn how computers work: binary, hex, files. Install VS Code and open your browser’s developer tools."],["Weeks 3–4","HTML & CSS","Build a personal page with headings, images and a clean layout using Flexbox."],["Weeks 5–6","JavaScript","Variables, conditions, loops, functions. Add a button and a small calculator to your page."],["Weeks 7–8","Algorithms","Solve 3 problems a day: sum, maximum, sorting, primes. Trace each one on paper first."],["Weeks 9–10","Linux & Git","Practise the 10 commands and publish your project on GitHub."],["Weeks 11–12","Mini project","Build a to-do list or a quiz app, then revise with past exam papers."]],n1:"S1 Roadmap",n2:"Learn",n3:"Playground",n4:"∞ Endless Quiz",
+h1:"Learn <span>web development</span> & computer science",h1p:"A friendly guide for first-semester informatique students in Morocco. Read, edit the code, see the result instantly.",cta:"Start learning",
+pathp:"Typical S1 modules and how to master them.",learnp:"Pick a topic, read the idea, then press “Try it”.",labp:"Edit the code on the left. The result updates live.",
+foot:"Made for Moroccan students · Code Maroc · by <b>@othman__daif</b>",tryit:"Try it in the playground ↓",
+mods:[["🧮","Algorithmics","Variables, conditions, loops, functions. Solve 3 small problems every day."],["💻","Computer architecture","Binary, hex, CPU, memory. Practise base conversions by hand."],["🌐","Web basics","HTML, CSS and JavaScript: build your own page in a week."],["📐","Maths for CS","Logic, sets, sequences. Truth tables help a lot in coding."],["🐧","Linux & tools","Terminal, files, Git. Learn 10 commands first."],["🗣️","Languages","Technical English and French make docs and courses easy."]],
+tabs:{html:{t:"HTML",d:"HTML gives a page its structure: headings, text, images, links. Everything is written in tags like <h1>…</h1>.",c:"<h1>Salam Maroc 🇲🇦</h1>\n<p>My first web page.</p>\n<a href=\"https://example.com\">A link</a>"},
+css:{t:"CSS",d:"CSS styles the page: colors, fonts, spacing, layout. A rule selects an element and sets properties.",c:"<h1>Styled title</h1>\n<style>\n h1{color:#c1272d;text-align:center;\n  font-family:sans-serif}\n body{background:#f4f1e8}\n</style>"},
+js:{t:"JavaScript",d:"JavaScript makes the page interactive: react to clicks, change content, calculate.",c:"<button id=\"b\">Click me</button>\n<p id=\"o\">0</p>\n<script>\n let n=0;\n b.onclick=()=>{n++;o.textContent=n}\n<\/script>"},
+algo:{t:"Algorithms",d:"An algorithm is a clear list of steps. Practise with loops and conditions: here, print the even numbers from 1 to 20.",c:"<pre id=\"r\"></pre>\n<script>\n let out=\"\";\n for(let i=1;i<=20;i++){\n  if(i%2===0) out+=i+\" \";\n }\n r.textContent=out;\n<\/script>"},
+bin:{t:"Binary",d:"Computers use 0 and 1. Type a number and see it in binary and hexadecimal.",c:"<input id=\"x\" type=\"number\" value=\"25\">\n<p id=\"r\"></p>\n<script>\n function u(){const n=+x.value;\n  r.textContent=\"bin: \"+n.toString(2)+\"  hex: \"+n.toString(16).toUpperCase()}\n x.oninput=u;u();\n<\/script>"},
+flex:{t:"Flexbox",d:"Flexbox lays out items in a row or column and centers them easily. It is the base of modern responsive design.",c:`<style>
+ .row{display:flex;gap:10px;
+  justify-content:center;align-items:center}
+ .row div{background:#006233;color:#fff;
+  padding:20px;border-radius:10px}
+</style>
+<div class="row"><div>1</div><div>2</div><div>3</div></div>`},
+linux:{r:0,t:"Linux",d:"Ten commands every student should know. Practise them in a terminal (Ubuntu or WSL).",c:`pwd         # where am I?
+ls -l       # list files
+cd folder   # enter a folder
+mkdir app   # create a folder
+touch a.txt # create a file
+cp a b      # copy
+mv a b      # move or rename
+rm a.txt    # delete
+cat a.txt   # show a file
+man ls      # open the manual`},
+git:{r:0,t:"Git",d:"Git saves versions of your project. Publish it on GitHub to build your portfolio.",c:`git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin <url>
+git push -u origin main`},
+py:{r:0,t:"Python",d:"Python is simple and popular for algorithms, data and AI. Same ideas as JavaScript with a cleaner syntax.",c:`def square(x):
+    return x * x
+
+name = input("Your name: ")
+for i in range(1, 6):
+    if i % 2 == 0:
+        print(name, i)
+print(square(7))`}},
+q:[["Which language structures a web page?",["HTML","CSS","Python"],0],["What is 1010 in decimal?",["8","10","12"],1],["Which one styles colors and fonts?",["JavaScript","HTML","CSS"],2],["A loop is used to…",["repeat instructions","store a file","draw an image"],0]],
+qs:"Score",again:"Try again"},
+ar:{n6:"الأمن السيبراني",cyp:"تعلّم الاختراق الأخلاقي خطوة بخطوة مع TryHackMe، منصة تطبيقية تعمل مختبراتها مباشرة في المتصفح.",cyb:"افتح TryHackMe ↗",cyw:"<h3>⚖️ القاعدة الذهبية</h3><p>تدرّب فقط على أجهزة مسموح لك باختبارها، مثل مختبرات TryHackMe. مهاجمة مواقع أو شبكات حقيقية دون إذن جريمة. قد تتغير أسماء المسارات في المنصة قليلا، فاتبع مسار المبتدئين الذي توصي به.</p>",cy:[["الخطوة 1","أنشئ حسابك","سجّل في tryhackme.com (تتوفر غرف مجانية). استعمل AttackBox داخل المتصفح، وهو جهاز افتراضي جاهز، فلا تحتاج لتثبيت أي شيء في البداية."],["الخطوة 2","مسار Pre Security","ابدأ بالشبكات وكيف يعمل الويب وأساسيات لينكس وويندوز. لا تتجاوزه: كل ما بعده مبني عليه."],["الخطوة 3","مسار Cyber Security 101","تعلّم الأفكار الأساسية: التشفير وأدوات الشبكة وهجمات الويب وطريقة تفكير المدافعين. اجعل هدفك غرفة واحدة يوميا."],["الخطوة 4","اختر اتجاهك","الهجومي: مسار Jr Penetration Tester. الدفاعي: مسار SOC Level 1. جرّب الاثنين لمدة أسبوع ثم اختر."],["الخطوة 5","تدرّب ودوّن ملاحظاتك","أعد الغرف الصعبة دون مساعدة، واحتفظ بملف ملاحظات، وحافظ على سلسلة يومية. حتى 30 دقيقة تكفي."],["الخطوة 6","مسابقات CTF والشهادات","شارك في مسابقات CTF للمبتدئين، ثم فكّر في شهادة مثل CompTIA Security+ أو eJPT عندما تصبح جاهزا."]],cyt:[["🌐","الشبكات","IP وDNS وHTTP والمنافذ: لا يمكنك مهاجمة أو حماية ما لا تفهمه."],["🐧","لينكس","أغلب أدوات الأمن تعمل على لينكس. تدرّب على الأوامر الموجودة في تبويب لينكس."],["🔍","Nmap","يفحص جهازا لمعرفة المنافذ المفتوحة والخدمات العاملة."],["🕷️","Burp Suite","يتيح لك فحص واختبار طلبات الويب."],["🦈","Wireshark","يعرض حركة الشبكة حزمة بحزمة."],["🔑","التشفير","دوال التجزئة والتشفير وأمان كلمات المرور."]],n5:"خطة المراجعة",planp:"خطة واقعية من 12 أسبوعا للفصل الأول.",plan:[["الأسبوعان 1–2","الأساسيات","افهم كيف يعمل الحاسوب: الثنائي والست عشري والملفات. ثبّت VS Code وافتح أدوات المطور في المتصفح."],["الأسبوعان 3–4","HTML وCSS","ابنِ صفحة شخصية بعناوين وصور وتخطيط نظيف باستعمال Flexbox."],["الأسبوعان 5–6","JavaScript","المتغيرات والشروط والحلقات والدوال. أضف زرا وآلة حاسبة صغيرة لصفحتك."],["الأسبوعان 7–8","الخوارزميات","احلّ 3 مسائل يوميا: المجموع والأكبر والترتيب والأعداد الأولية. تتبّعها على الورق أولا."],["الأسبوعان 9–10","لينكس وGit","تمرّن على 10 أوامر وانشر مشروعك على GitHub."],["الأسبوعان 11–12","مشروع صغير","ابنِ قائمة مهام أو تطبيق اختبار، ثم راجع بالامتحانات السابقة."]],n1:"خارطة الفصل الأول",n2:"تعلّم",n3:"المختبر",n4:"∞ اختبار لا نهائي",
+h1:"تعلّم <span>تطوير الويب</span> وعلوم الحاسوب",h1p:"دليل بسيط لطلبة الفصل الأول في الإعلاميات بالمغرب. اقرأ، عدّل الكود، وشاهد النتيجة فورا.",cta:"ابدأ التعلم",
+pathp:"أهم مواد الفصل الأول وكيف تتقنها.",learnp:"اختر موضوعا، اقرأ الفكرة، ثم اضغط «جرّب».",labp:"عدّل الكود في اليسار وستتحدّث النتيجة مباشرة.",
+foot:"صُنع للطلبة المغاربة · Code Maroc · by <b>@othman__daif</b>",tryit:"جرّبه في المختبر ↓",
+mods:[["🧮","الخوارزميات","المتغيرات والشروط والحلقات والدوال. احلّ 3 مسائل صغيرة كل يوم."],["💻","بنية الحاسوب","النظام الثنائي والست عشري والمعالج والذاكرة. تمرّن على تحويل الأنظمة."],["🌐","أساسيات الويب","HTML وCSS وJavaScript: ابنِ صفحتك الخاصة في أسبوع."],["📐","رياضيات للإعلاميات","المنطق والمجموعات والمتتاليات. جداول الحقيقة تفيدك في البرمجة."],["🐧","لينكس والأدوات","الطرفية والملفات وGit. ابدأ بتعلم 10 أوامر."],["🗣️","اللغات","الإنجليزية والفرنسية التقنية تسهّل عليك الدروس والتوثيق."]],
+tabs:{html:{t:"HTML",d:"تعطي HTML للصفحة هيكلها: العناوين والنصوص والصور والروابط. كل شيء يُكتب بوسوم مثل <h1>…</h1>.",c:"<h1>سلام المغرب 🇲🇦</h1>\n<p>صفحتي الأولى على الويب.</p>\n<a href=\"https://example.com\">رابط</a>"},
+css:{t:"CSS",d:"تنسّق CSS الصفحة: الألوان والخطوط والمسافات والتخطيط. القاعدة تختار عنصرا وتحدد خصائصه.",c:"<h1>عنوان منسّق</h1>\n<style>\n h1{color:#c1272d;text-align:center;\n  font-family:sans-serif}\n body{background:#f4f1e8}\n</style>"},
+js:{t:"JavaScript",d:"تجعل JavaScript الصفحة تفاعلية: تستجيب للنقر وتغيّر المحتوى وتحسب.",c:"<button id=\"b\">اضغط</button>\n<p id=\"o\">0</p>\n<script>\n let n=0;\n b.onclick=()=>{n++;o.textContent=n}\n<\/script>"},
+algo:{t:"الخوارزميات",d:"الخوارزمية هي خطوات واضحة ومرتبة. تدرّب على الحلقات والشروط: هنا نطبع الأعداد الزوجية من 1 إلى 20.",c:"<pre id=\"r\"></pre>\n<script>\n let out=\"\";\n for(let i=1;i<=20;i++){\n  if(i%2===0) out+=i+\" \";\n }\n r.textContent=out;\n<\/script>"},
+bin:{t:"النظام الثنائي",d:"يعمل الحاسوب بالرقمين 0 و1. اكتب عددا وشاهده بالنظام الثنائي والست عشري.",c:"<input id=\"x\" type=\"number\" value=\"25\">\n<p id=\"r\"></p>\n<script>\n function u(){const n=+x.value;\n  r.textContent=\"bin: \"+n.toString(2)+\"  hex: \"+n.toString(16).toUpperCase()}\n x.oninput=u;u();\n<\/script>"},
+flex:{t:"Flexbox",d:"ترتب Flexbox العناصر في صف أو عمود وتوسّطها بسهولة. هي أساس التصميم المتجاوب الحديث."},
+linux:{r:0,t:"لينكس",d:"عشرة أوامر يجب على كل طالب معرفتها. تمرّن عليها في الطرفية (Ubuntu أو WSL)."},
+git:{r:0,t:"Git",d:"يحفظ Git نسخ مشروعك. انشره على GitHub لتبني ملفك الشخصي."},
+py:{r:0,t:"بايثون",d:"بايثون بسيطة ومشهورة في الخوارزميات والبيانات والذكاء الاصطناعي. الأفكار نفسها مع صياغة أنظف."}},
+q:[["أي لغة تبني هيكل صفحة الويب؟",["HTML","CSS","Python"],0],["ما قيمة 1010 بالنظام العشري؟",["8","10","12"],1],["أي لغة تنسّق الألوان والخطوط؟",["JavaScript","HTML","CSS"],2],["تُستعمل الحلقة من أجل…",["تكرار التعليمات","تخزين ملف","رسم صورة"],0]],
+qs:"النتيجة",again:"أعد المحاولة"}};
+["flex","linux","git","py"].forEach(k=>T.ar.tabs[k].c=T.en.tabs[k].c);
+let L="en",tab="html";
+try{L=localStorage.getItem("cm")||"en"}catch(e){}
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function render(){
+ const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-k]").forEach(e=>{const v=t[e.dataset.k];if(v)e.innerHTML=v});
+ document.querySelectorAll(".pill").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ $("#mods").innerHTML=t.mods.map(m=>`<div class="card"><div class="ic">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join("");
+ $("#cy").innerHTML=t.cy.map(p=>`<div class="card"><b>${p[0]}</b><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
+ $("#cyt").innerHTML=t.cyt.map(m=>`<div class="card"><div class="ic">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join("");
+ $("#cyw").innerHTML=t.cyw;
+ $("#pl").innerHTML=t.plan.map(p=>`<div class="card"><b>${p[0]}</b><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("");
+ $("#tabs").innerHTML=Object.keys(t.tabs).map(k=>`<button class="pill ${k===tab?"on":""}" data-t="${k}">${t.tabs[k].t}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();load()});
+ const x=t.tabs[tab];
+ $("#lesson").innerHTML=`<p>${esc(x.d)}</p><pre>${esc(x.c)}</pre>`+(x.r===0?"":`<button class="btn" id="try">${t.tryit}</button>`);
+ if($("#try"))$("#try").onclick=()=>{load();$("#lab").scrollIntoView()};
+ ista();cyber();quiz();reveal();
+}
+function load(){if(T[L].tabs[tab].r===0)return;$("#ed").value=T[L].tabs[tab].c;run()}
+function run(){$("#out").srcdoc="<meta charset=utf-8><body style='font-family:sans-serif;padding:10px'>"+$("#ed").value}
+$("#ed").oninput=run;
+
+function oldQuiz(i,s){
+ const t=T[L],b=$("#qbox");$("#score").textContent=t.qs+": "+s+"/"+t.q.length;
+ if(i>=t.q.length){b.innerHTML=`<h3>${t.qs}: ${s}/${t.q.length} 🎉</h3><button class="btn" id="re">${t.again}</button>`;$("#re").onclick=()=>quiz(0,0);return}
+ const q=t.q[i];
+ b.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`+q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("");
+ b.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{
+  const j=+o.dataset.j;b.querySelectorAll(".opt").forEach(x=>x.onclick=null);
+  o.classList.add(j===q[2]?"ok":"no");b.querySelectorAll(".opt")[q[2]].classList.add("ok");
+  setTimeout(()=>quiz(i+1,s+(j===q[2]?1:0)),900)});
+}
+document.querySelectorAll(".pill[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("cm",L)}catch(e){}render();load()});
+/* ---------- ISTA + cyber curriculum ---------- */
+Object.assign(T.en,{n7:"ISTA Informatique",istp:"What you study at ISTA (OFPPT) and how to get ahead in each domain.",cuh:"Cyber security & ethical hacking: step by step",cup:"Eight levels from zero to job-ready. Tick each task when you finish it. Only practise in labs you own or are authorised to use.",ctop:"You will learn",cprac:"Practice",cdone:"tasks done",
+isn:"<h3>ℹ️ Good to know</h3><p>Options and modules change by institute and year. Check your official curriculum on the OFPPT website or with your trainers. This page is a study helper, not an official programme.</p>",
+is:[["🎓","ISTA at a glance","A Technicien Spécialisé (TS) diploma after the baccalauréat, usually 2 years, run by OFPPT. Theory, labs, projects and an internship (stage)."],["💻","Développement Digital","Web Full Stack, mobile apps and more. You study algorithms, HTML/CSS/JS, databases, back-end frameworks, Git and Agile projects."],["🛡️","Infrastructure Digitale","Options: Systèmes et réseaux, Cyber sécurité, Cloud computing, IoT. You administer and secure servers and networks."],["🗄️","Databases","SQL, modelling (Merise/UML), MySQL/PostgreSQL, MongoDB. See the SQL tab in Learn."],["🌐","Networks","TCP/IP, VLANs, routing, Cisco (CCNA), Windows Server and Linux servers."],["☁️","Cloud & DevOps","Virtualisation, Docker, AWS/Azure basics, CI/CD."],["🤖","AI & Data","Python, data analysis and an intro to machine learning."],["🧰","Soft skills","Technical English and French, teamwork, CV, GitHub portfolio and LinkedIn."]]});
+Object.assign(T.ar,{n7:"ISTA الإعلاميات",istp:"ماذا تدرس في ISTA (OFPPT) وكيف تتميّز في كل مجال.",cuh:"الأمن السيبراني والاختراق الأخلاقي: خطوة بخطوة",cup:"ثماني مستويات من الصفر إلى الجاهزية للعمل. ضع علامة على كل مهمة عند إكمالها. تدرّب فقط في مختبرات تملكها أو مسموح لك باستعمالها.",ctop:"ستتعلم",cprac:"تطبيق",cdone:"مهمة منجزة",
+isn:"<h3>ℹ️ مهم</h3><p>تختلف الخيارات والوحدات حسب المعهد والسنة. راجع برنامجك الرسمي على موقع OFPPT أو عند مكوّنيك. هذه الصفحة وسيلة للمراجعة وليست برنامجا رسميا.</p>",
+is:[["🎓","ISTA في نظرة","دبلوم تقني متخصص (TS) بعد الباكالوريا، ومدته عادة سنتان، تُشرف عليه OFPPT. يجمع بين النظري والمختبرات والمشاريع وتدريب ميداني (stage)."],["💻","التطوير الرقمي (Développement Digital)","Web Full Stack والتطبيقات المحمولة وغيرها. تتعلم الخوارزميات وHTML/CSS/JS وقواعد البيانات وأطر العمل وGit ومشاريع Agile."],["🛡️","البنية التحتية الرقمية (Infrastructure Digitale)","خيارات: الأنظمة والشبكات، الأمن السيبراني، الحوسبة السحابية، إنترنت الأشياء. تدير الخوادم والشبكات وتؤمّنها."],["🗄️","قواعد البيانات","SQL والنمذجة (Merise/UML) وMySQL/PostgreSQL وMongoDB. انظر تبويب SQL في قسم تعلّم."],["🌐","الشبكات","TCP/IP وVLAN والتوجيه وCisco (CCNA) وWindows Server وخوادم لينكس."],["☁️","السحابة وDevOps","الافتراضية وDocker وأساسيات AWS/Azure وCI/CD."],["🤖","الذكاء الاصطناعي والبيانات","بايثون وتحليل البيانات ومدخل إلى التعلم الآلي."],["🧰","المهارات الشخصية","الإنجليزية والفرنسية التقنية والعمل الجماعي والسيرة الذاتية وملف GitHub وLinkedIn."]]});
+T.en.tabs.sql={r:0,t:"SQL",d:"SQL talks to databases. Learn SELECT, WHERE, ORDER BY, JOIN and GROUP BY.",c:`CREATE TABLE students(id INT, name TEXT, grade INT);
+INSERT INTO students VALUES (1,'Sara',16);
+SELECT name FROM students WHERE grade >= 12 ORDER BY grade DESC;
+SELECT COUNT(*), AVG(grade) FROM students;`};
+T.en.tabs.net={r:0,t:"Network",d:"Networking basics: IP addresses, ports, DNS and the commands to test them.",c:`ip a            # your IP (ipconfig on Windows)
+ping google.com # is the host reachable?
+nslookup example.com # DNS lookup
+traceroute example.com # path of packets
+netstat -an     # open connections`};
+T.ar.tabs.sql={r:0,t:"SQL",d:"تتحدث SQL مع قواعد البيانات. تعلّم SELECT وWHERE وORDER BY وJOIN وGROUP BY.",c:T.en.tabs.sql.c};
+T.ar.tabs.net={r:0,t:"الشبكات",d:"أساسيات الشبكات: عناوين IP والمنافذ وDNS وأوامر الاختبار.",c:T.en.tabs.net.c};
+const CUC=[`whoami
+uname -a
+ls -la ~`,`ip a            # ipconfig on Windows
+ping 8.8.8.8
+nslookup example.com
+traceroute example.com`,`#!/bin/bash
+for f in *.txt; do
+  echo $f
+done
+chmod 600 secret.txt`,`sha256sum file.txt
+echo hello | sha256sum
+# change one letter: the hash changes completely`,`# Safe fix idea: parameterised queries
+# BAD : "SELECT * FROM users WHERE id=" + id
+# GOOD: SELECT * FROM users WHERE id = ?`,`# ONLY on your own lab or authorised targets
+nmap -sV 192.168.56.101
+# -sV = detect service versions`,`sudo tail -f /var/log/auth.log
+grep Failed /var/log/auth.log | wc -l`,""];
+const CU={en:[
+["Level 1 · IT foundations","You can’t protect what you don’t understand. Build the base first.","Hardware and OS · binary and hex · files and permissions · Windows and Linux · virtual machines (VirtualBox)",["Install VirtualBox and a Linux VM (Ubuntu or Kali)","Convert 5 numbers to binary and hex","Create a user and a folder on Linux and on Windows"]],
+["Level 2 · Networking","Attacks and defence both happen on the network. Learn how data travels.","OSI and TCP/IP · IP addresses and subnets · DNS, DHCP, HTTP/HTTPS · ports · routers, switches, VLANs, firewalls",["Find your IP, gateway and DNS server","Capture 1 minute of traffic with Wireshark and spot a DNS request","Solve 5 subnetting exercises"]],
+["Level 3 · Scripting","Automation saves hours. Security people write small scripts every day.","Bash · permissions (chmod) · cron · Python basics · regular expressions · reading logs",["Write a bash script that lists the .txt files of a folder","Write a Python script that counts the lines containing “error” in a log","Practise chmod on 3 files"]],
+["Level 4 · Security fundamentals","The vocabulary and ideas behind every security job.","CIA triad (confidentiality, integrity, availability) · malware types · social engineering · authentication and MFA · hashing vs encryption · firewalls, VPN, IDS/IPS",["Explain the CIA triad with your own example","Hash a file, change one letter, and compare the two hashes","Turn on MFA for your own accounts"]],
+["Level 5 · Web security","Most real attacks target web apps. Learn how they break and how to fix them.","HTTP, cookies and sessions · OWASP Top 10 (injection, XSS, broken access control) · input validation · HTTPS · browser dev tools · Burp Suite",["Read the OWASP Top 10 summary","Finish a web room on TryHackMe","Run OWASP Juice Shop in your own lab and find 3 flaws"]],
+["Level 6 · Ethical hacking method","Professionals follow a method and always have written permission.","Recon · scanning · enumeration · vulnerability analysis · exploitation in labs · post-exploitation · report writing · tools: Nmap, Gobuster, Metasploit, John (labs only)",["Scan your own lab VM with Nmap and list its open ports","Complete a beginner CTF on TryHackMe or picoCTF","Write a one-page report: finding, risk, fix"]],
+["Level 7 · Defence (Blue team)","Companies need defenders even more than attackers.","Logs and monitoring · SIEM (Wazuh, Splunk) · SOC analyst workflow · incident response · hardening · backups · vulnerability management",["Read Linux auth logs and find failed logins","Install Wazuh or a similar tool in a lab and read the alerts","Write a 5-step incident response checklist"]],
+["Level 8 · Career","Turn your skills into proof and a job.","Certificates: CompTIA Security+, CCNA, eJPT, then CEH or OSCP · CTFs and legal bug bounty programmes · GitHub portfolio · LinkedIn · Moroccan cyber security law (05-20) and the national CERT (maCERT)",["Pick one certificate and set a date","Publish 3 lab write-ups on GitHub","Join a CTF team or a local security community"]]],
+ar:[
+["المستوى 1 · أساسيات الإعلاميات","لا يمكنك حماية ما لا تفهمه. ابنِ الأساس أولا.","العتاد ونظام التشغيل · الثنائي والست عشري · الملفات والصلاحيات · ويندوز ولينكس · الآلات الافتراضية (VirtualBox)",["ثبّت VirtualBox وآلة لينكس (Ubuntu أو Kali)","حوّل 5 أعداد إلى الثنائي والست عشري","أنشئ مستخدما ومجلدا في لينكس وويندوز"]],
+["المستوى 2 · الشبكات","الهجوم والدفاع يحدثان على الشبكة. تعلّم كيف تنتقل البيانات.","OSI وTCP/IP · عناوين IP والشبكات الفرعية · DNS وDHCP وHTTP/HTTPS · المنافذ · الموجّهات والمبدّلات وVLAN وجدران الحماية",["اعثر على عنوان IP والبوابة وخادم DNS الخاص بك","التقط دقيقة من الحركة بـWireshark وابحث عن طلب DNS","احلّ 5 تمارين على الشبكات الفرعية"]],
+["المستوى 3 · السكربتات","الأتمتة توفّر ساعات. متخصصو الأمن يكتبون سكربتات صغيرة كل يوم.","Bash · الصلاحيات (chmod) · cron · أساسيات بايثون · التعبيرات النمطية · قراءة السجلات",["اكتب سكربت Bash يعرض ملفات .txt في مجلد","اكتب سكربت بايثون يعدّ الأسطر التي تحتوي error في سجل","تمرّن على chmod مع 3 ملفات"]],
+["المستوى 4 · أساسيات الأمن","المصطلحات والأفكار التي تقوم عليها كل وظائف الأمن.","مثلث CIA (السرية والنزاهة والتوفر) · أنواع البرمجيات الخبيثة · الهندسة الاجتماعية · المصادقة وMFA · التجزئة مقابل التشفير · جدار الحماية وVPN وIDS/IPS",["اشرح مثلث CIA بمثال من عندك","احسب تجزئة ملف، غيّر حرفا وقارن التجزئتين","فعّل MFA لحساباتك الخاصة"]],
+["المستوى 5 · أمن الويب","أغلب الهجمات الحقيقية تستهدف تطبيقات الويب. تعلّم كيف تُخترق وكيف تُصلح.","HTTP والكوكيز والجلسات · OWASP Top 10 (الحقن وXSS وضعف التحكم بالوصول) · التحقق من المدخلات · HTTPS · أدوات المطور · Burp Suite",["اقرأ ملخص OWASP Top 10","أكمل غرفة ويب في TryHackMe","شغّل OWASP Juice Shop في مختبرك الخاص وابحث عن 3 ثغرات"]],
+["المستوى 6 · منهجية الاختراق الأخلاقي","المحترفون يتبعون منهجية ولديهم دائما إذن كتابي.","جمع المعلومات · الفحص · الاستقصاء · تحليل الثغرات · الاستغلال في المختبرات · ما بعد الاستغلال · كتابة التقرير · أدوات: Nmap وGobuster وMetasploit وJohn (في المختبرات فقط)",["افحص آلة مختبرك بـNmap واذكر منافذها المفتوحة","أكمل CTF للمبتدئين في TryHackMe أو picoCTF","اكتب تقريرا من صفحة: النتيجة والخطر والإصلاح"]],
+["المستوى 7 · الدفاع (Blue team)","الشركات تحتاج المدافعين أكثر من المهاجمين.","السجلات والمراقبة · SIEM (Wazuh وSplunk) · عمل محلّل SOC · الاستجابة للحوادث · تصليب الأنظمة · النسخ الاحتياطي · إدارة الثغرات",["اقرأ سجلات auth في لينكس وابحث عن محاولات دخول فاشلة","ثبّت Wazuh أو أداة مشابهة في مختبر واقرأ التنبيهات","اكتب لائحة من 5 خطوات للاستجابة للحوادث"]],
+["المستوى 8 · المسار المهني","حوّل مهاراتك إلى إثبات ووظيفة.","شهادات: CompTIA Security+ وCCNA وeJPT ثم CEH أو OSCP · مسابقات CTF وبرامج bug bounty القانونية · ملف GitHub · LinkedIn · قانون الأمن السيبراني المغربي (05-20) والمركز الوطني maCERT",["اختر شهادة وحدد موعدا","انشر 3 تقارير مختبرات على GitHub","انضم إلى فريق CTF أو مجتمع أمن محلي"]]]};
+var cl=0,cd={};
+try{cd=JSON.parse(localStorage.getItem("cmc")||"{}")}catch(e){}
+function ista(){const t=T[L];$("#is").innerHTML=t.is.map(m=>`<div class="card"><div class="ic">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join("");$("#isn").innerHTML=t.isn}
+function cyber(){
+ const t=T[L],U=CU[L],ic=["🖥️","🌐","📜","🔐","🕸️","🎯","🛡️","🏆"];
+ let tot=0,dn=0;U.forEach((u,i)=>u[3].forEach((_,j)=>{tot++;if(cd[i+"-"+j])dn++}));
+ $("#cb").style.width=dn/tot*100+"%";$("#cpc").textContent=dn+"/"+tot+" ✔ "+t.cdone;
+ $("#cut").innerHTML=U.map((u,i)=>`<button class="pill ${i===cl?"on":""}" data-i="${i}">${ic[i]} ${i+1}</button>`).join("");
+ $("#cut").querySelectorAll("button").forEach(b=>b.onclick=()=>{cl=+b.dataset.i;cyber()});
+ const u=U[cl];
+ $("#cul").innerHTML=`<h3>${u[0]}</h3><p>${u[1]}</p><p><b>${t.ctop}:</b> ${u[2]}</p>`+(CUC[cl]?`<pre>${esc(CUC[cl])}</pre>`:"")+`<p><b>${t.cprac}:</b></p>`+u[3].map((x,j)=>`<label class="chk"><input type="checkbox" data-j="${j}" ${cd[cl+"-"+j]?"checked":""}><span>${x}</span></label>`).join("");
+ $("#cul").querySelectorAll("input").forEach(c=>c.onchange=()=>{cd[cl+"-"+c.dataset.j]=c.checked;try{localStorage.setItem("cmc",JSON.stringify(cd))}catch(e){}cyber()});
+}
+
+/* ---------- endless quiz ---------- */
+const QB=[
+["Which tag creates the biggest heading?","أي وسم ينشئ أكبر عنوان؟",["<h1>","<h6>","<p>"]],
+["Which CSS property changes text color?","أي خاصية CSS تغيّر لون النص؟",["color","font-size","margin"]],
+["What is 1111 (binary) in decimal?","ما قيمة 1111 (ثنائي) بالنظام العشري؟",["15","16","14"]],
+["What does let do in JavaScript?","ماذا تفعل let في JavaScript؟",{en:["Declares a variable","Deletes a file","Draws a shape"],ar:["يعلن متغيرا","يحذف ملفا","يرسم شكلا"]}],
+["Which symbol starts a comment in Python?","أي رمز يبدأ تعليقا في Python؟",["#","//","<!--"]],
+["2 + \"2\" in JavaScript gives…","ناتج 2 + \"2\" في JavaScript…",["22 (text)","4","Error"]],
+["Which command lists files in Linux?","أي أمر يعرض الملفات في لينكس؟",["ls","cd","rm"]],
+["Which command deletes a file in Linux?","أي أمر يحذف ملفا في لينكس؟",["rm","mv","cp"]],
+["Which one is a markup language?","أي مما يلي لغة وسم؟",["HTML","Python","C"]],
+["Hex digit F equals…","الرقم الست عشري F يساوي…",["15","10","16"]],
+["What does CPU stand for?","ماذا يعني اختصار CPU؟",{en:["Central Processing Unit","Computer Power Unit","Core Program Utility"],ar:["وحدة المعالجة المركزية","وحدة طاقة الحاسوب","أداة البرنامج الأساسي"]}],
+["Which loop repeats a fixed number of times?","أي حلقة تكرر عددا محددا من المرات؟",["for","if","switch"]],
+["What does DNS do?","ماذا يفعل DNS؟",{en:["Turns names into IP addresses","Encrypts files","Compresses images"],ar:["يحوّل الأسماء إلى عناوين IP","يشفّر الملفات","يضغط الصور"]}],
+["Which port does HTTPS use by default?","أي منفذ يستعمله HTTPS افتراضيا؟",["443","80","22"]],
+["What is phishing?","ما هو التصيّد (Phishing)؟",{en:["Fake messages that steal your data","A fast internet","A coding language"],ar:["رسائل مزيفة تسرق بياناتك","إنترنت سريع","لغة برمجة"]}],
+["Which is the strongest password?","أي كلمة مرور هي الأقوى؟",["Tr#9vLm!2qZx","12345678","password"]],
+["Which tool scans open ports?","أي أداة تفحص المنافذ المفتوحة؟",["Nmap","Git","VS Code"]],
+["What does Git do?","ماذا يفعل Git؟",{en:["Tracks versions of code","Edits photos","Plays music"],ar:["يتتبع نسخ الكود","يعدّل الصور","يشغّل الموسيقى"]}],
+["Which value centers items horizontally in Flexbox?","أي قيمة توسّط العناصر أفقيا في Flexbox؟",["justify-content:center","float:left","display:none"]],
+["What does 10 % 3 equal?","كم يساوي 10 % 3؟",["1","3","0"]],
+["What is an algorithm?","ما هي الخوارزمية؟",{en:["A step-by-step solution","A virus","A screen"],ar:["حل بخطوات مرتبة","فيروس","شاشة"]}],
+["Which operator checks equal value and type in JS?","أي معامل يتحقق من تساوي القيمة والنوع في JS؟",["===","=","=>"]],
+["TryHackMe is used to…","تُستعمل TryHackMe لـ…",{en:["Practise cyber security legally","Edit videos","Order food"],ar:["التدرب على الأمن السيبراني بشكل قانوني","مونتاج الفيديو","طلب الطعام"]}]
+];
+const QL={en:{sc:"Score",st:"Streak",bs:"Best",lv:"Level",r:["Newbie","Coder","Developer","Hacker","Legend"],inf:"∞ Endless mode: the questions never run out. Build your streak!"},ar:{sc:"النقاط",st:"التتابع",bs:"الأفضل",lv:"المستوى",r:["مبتدئ","مبرمج","مطوّر","هاكر","أسطورة"],inf:"∞ وضع لا نهائي: الأسئلة لا تنتهي. ابنِ سلسلتك!"}};
+const qs={s:0,st:0,b:0,bag:[],cur:null,p:[0,1,2]};
+try{qs.b=+localStorage.getItem("cmb")||0}catch(e){}
+function burst(el,n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const r=el.getBoundingClientRect();for(let i=0;i<n;i++){const s=document.createElement("span");s.className="sp";s.textContent=["✨","🇲🇦","💻","⭐"][i%4];s.style.left=r.left+r.width/2+"px";s.style.top=r.top+r.height/2+"px";const a=Math.random()*6.28,d=60+Math.random()*90;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function quiz(){
+ const l=QL[L],b=$("#qbox");
+ if(!qs.cur){if(!qs.bag.length)qs.bag=QB.map((_,i)=>i).sort(()=>Math.random()-.5);qs.cur=QB[qs.bag.pop()];qs.p=[0,1,2].sort(()=>Math.random()-.5)}
+ const q=qs.cur,o=Array.isArray(q[2])?q[2]:q[2][L],lv=Math.min(4,Math.floor(qs.s/5));
+ $("#score").textContent=l.inf;
+ b.innerHTML=`<div class="qs"><span>${l.sc}: <b>${qs.s}</b></span><span>🔥 ${l.st}: <b>${qs.st}</b></span><span>🏆 ${l.bs}: <b>${qs.b}</b></span><span>⭐ ${l.lv}: <b>${l.r[lv]}</b></span></div><h3>${esc(q[L==="ar"?1:0])}</h3>`+qs.p.map(j=>`<button class="opt" data-j="${j}">${esc(o[j])}</button>`).join("");
+ b.querySelectorAll(".opt").forEach(x=>x.onclick=()=>{
+  const ok=+x.dataset.j===0;
+  b.querySelectorAll(".opt").forEach(y=>{y.onclick=null;if(+y.dataset.j===0)y.classList.add("ok")});
+  if(ok){qs.s++;qs.st++;if(qs.st>qs.b){qs.b=qs.st;try{localStorage.setItem("cmb",qs.b)}catch(e){}}burst(x,qs.st%5===0?24:10)}else{x.classList.add("no");qs.st=0}
+  b.classList.remove("good","bad");void b.offsetWidth;b.classList.add(ok?"good":"bad");
+  setTimeout(()=>{qs.cur=null;quiz()},1200)});
+}
+
+/* ---------- cinematic page effects ---------- */
+var io;
+function reveal(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>t.style.transitionDelay="",1100)}}),{threshold:.1});
+ document.querySelectorAll("main section h2,main section .lead,.card,.tabs,.pg,.hero>:not(.btn)").forEach((e,i)=>{if(e.classList.contains("in"))return;e.classList.add("rv");e.style.transitionDelay=(i%4)*80+"ms";io.observe(e)});
+}
+addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+"%"},{passive:true});
+addEventListener("pointermove",e=>{const s=document.documentElement.style;s.setProperty("--mx",e.clientX+"px");s.setProperty("--my",e.clientY+"px")},{passive:true});
+
+render();load();
+
+/* ---------- cinematic intro ---------- */
+const intro=$("#intro"),cv=$("#rain"),cx=cv.getContext("2d");
+let W,H,cols,drops,raf;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Math.ceil(W/16);drops=Array.from({length:cols},()=>Math.random()*-50)}
+size();addEventListener("resize",size);
+function rain(){cx.fillStyle="rgba(5,7,11,.12)";cx.fillRect(0,0,W,H);cx.font="15px monospace";
+ drops.forEach((y,i)=>{cx.fillStyle=Math.random()>.97?"#ffd24a":"#1f9d63";
+  cx.fillText("01{}<>/;=".charAt(Math.random()*9|0),i*16,y*16);drops[i]=y*16>H&&Math.random()>.975?0:y+1});
+ raf=requestAnimationFrame(rain)}
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!reduce)rain();
+function close(){intro.classList.add("out");setTimeout(()=>{cancelAnimationFrame(raf);intro.remove()},1100);scrollTo(0,0)}
+$("#skip").onclick=close;$("#enter").onclick=close;
+const lines=["> booting Code Maroc…","> console.log(\"Salam, world\");","> loading S1 course ✔"];
+let li=0,ci=0;const term=$("#term");
+function type(){
+ if(li>=lines.length){setTimeout(()=>intro.classList.add("show"),400);return}
+ const ln=lines[li];term.textContent=lines.slice(0,li).join("\n")+(li?"\n":"")+ln.slice(0,++ci);
+ if(ci>=ln.length){li++;ci=0;setTimeout(type,420)}else setTimeout(type,reduce?0:38)
+}
+type();
+</script>
+</body>
+</html>
